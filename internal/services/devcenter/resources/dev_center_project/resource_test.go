@@ -188,6 +188,7 @@ resource "azurerm_dev_center_project" "test" {
   name                       = "acctestdcp-${var.random_string}"
   resource_group_name        = azurerm_resource_group.test.name
   description                = "Description for the Dev Center Project"
+  display_name               = "Display Name for Dev Center Project"
   maximum_dev_boxes_per_user = 21
   tags = {
     environment = "terraform-acctests"

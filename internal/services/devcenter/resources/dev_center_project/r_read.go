@@ -55,6 +55,15 @@ func (r Resource) Read() sdk.ResourceFunc {
 					schema.Description = pointer.From(props.Description)
 					schema.DevCenterUri = pointer.From(props.DevCenterUri)
 					schema.MaximumDevBoxesPerUser = pointer.From(props.MaxDevBoxesPerUser)
+
+					if props.CatalogSettings != nil {
+						syncTypes := make([]string, 0, len(*props.CatalogSettings.CatalogItemSyncTypes))
+						for _, v := range *props.CatalogSettings.CatalogItemSyncTypes {
+							syncTypes = append(syncTypes, string(v))
+						}
+						schema.CatalogItemSyncTypes = syncTypes
+					}
+
 					if devCenterId := pointer.From(props.DevCenterId); devCenterId != "" {
 						parsedDevCenterId, err := devcenters.ParseDevCenterIDInsensitively(devCenterId)
 						if err != nil {
@@ -71,9 +80,11 @@ func (r Resource) Read() sdk.ResourceFunc {
 }
 
 type DevCenterProjectResourceSchema struct {
+	CatalogItemSyncTypes   []string                                   `tfschema:"catalog_item_sync_types"`
 	Description            string                                     `tfschema:"description"`
 	DevCenterId            string                                     `tfschema:"dev_center_id"`
 	DevCenterUri           string                                     `tfschema:"dev_center_uri"`
+	DisplayName            string                                     `tfschema:"display_name"`
 	Identity               []identity.ModelSystemAssignedUserAssigned `tfschema:"identity"`
 	Location               string                                     `tfschema:"location"`
 	MaximumDevBoxesPerUser int64                                      `tfschema:"maximum_dev_boxes_per_user"`

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/hashicorp/go-azure-helpers/lang/pointer"
 	"github.com/hashicorp/go-azure-helpers/lang/response"
 	"github.com/hashicorp/go-azure-helpers/resourcemanager/identity"
 	"github.com/hashicorp/go-azure-helpers/resourcemanager/location"
@@ -65,6 +66,14 @@ func (r Resource) Create() sdk.ResourceFunc {
 			payload.Properties.DevCenterId = &config.DevCenterId
 			payload.Properties.MaxDevBoxesPerUser = &config.MaximumDevBoxesPerUser
 
+			if config.DisplayName != "" {
+				payload.Properties.DisplayName = pointer.To(config.DisplayName)
+			}
+
+			if len(config.CatalogItemSyncTypes) > 0 {
+				payload.Properties.CatalogSettings = expandCatalogSettings(config.CatalogItemSyncTypes)
+			}
+
 			if err := client.CreateOrUpdateCallbackThenPoll(ctx, id, payload, metadata.SetIDCallback(&id)); err != nil {
 				return fmt.Errorf("creating %s: %+v", id, err)
 			}
@@ -72,5 +81,20 @@ func (r Resource) Create() sdk.ResourceFunc {
 			metadata.SetID(id)
 			return nil
 		},
+	}
+}
+
+func expandCatalogSettings(input []string) *projects.ProjectCatalogSettings {
+	if len(input) == 0 {
+		return nil
+	}
+
+	syncTypes := make([]projects.CatalogItemType, 0, len(input))
+	for _, v := range input {
+		syncTypes = append(syncTypes, projects.CatalogItemType(v))
+	}
+
+	return &projects.ProjectCatalogSettings{
+		CatalogItemSyncTypes: &syncTypes,
 	}
 }

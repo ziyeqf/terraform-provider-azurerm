@@ -45,11 +45,15 @@ The following arguments are supported:
 
 * `resource_group_name` - (Required) Specifies the name of the Resource Group within which this Dev Center Project should exist. Changing this forces a new Dev Center Project to be created.
 
+* `catalog_item_sync_types` - (Optional) A list of catalog item types that can be synced for this Dev Center Project. Possible values are `EnvironmentDefinition` and `TaskDefinition`. Changing this forces a new Dev Center Project to be created.
+
 * `description` - (Optional) Description of the project. Changing this forces a new Dev Center Project to be created.
+
+* `display_name` - (Optional) The display name of the Dev Center Project.
 
 * `identity` - (Optional) An `identity` block as defined below.
 
-* `maximum_dev_boxes_per_user` - (Optional) When specified, limits the maximum number of Dev Boxes a single user can create across all pools in the project.
+* `maximum_dev_boxes_per_user` - (Optional) When specified, limits the maximum number of Dev Boxes a single user can create across all pools in the project. Defaults to `10`.
 
 * `tags` - (Optional) A mapping of tags which should be assigned to the Dev Center Project.
 

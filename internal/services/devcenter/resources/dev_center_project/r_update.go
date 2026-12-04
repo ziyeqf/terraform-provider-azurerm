@@ -50,6 +50,10 @@ func (r Resource) Update() sdk.ResourceFunc {
 				payload.Properties = &projects.ProjectUpdateProperties{}
 			}
 
+			if metadata.ResourceData.HasChange("display_name") {
+				payload.Properties.DisplayName = pointer.To(config.DisplayName)
+			}
+
 			if metadata.ResourceData.HasChanges("maximum_dev_boxes_per_user") {
 				payload.Properties.MaxDevBoxesPerUser = pointer.To(config.MaximumDevBoxesPerUser)
 			}
