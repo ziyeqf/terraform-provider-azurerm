@@ -153,6 +153,8 @@ func (r Resource) Update() sdk.ResourceFunc {
 				siteEnvelope.KeyVaultReferenceIdentity = pointer.To(data.KeyvaultReferenceIdentityId)
 			}
 
+			// Mounts are managed outside this resource; the site config read omits their credentials.
+			siteEnvelope.SiteConfig.AzureStorageAccounts = nil
 			existing.Model.Properties = pointer.To(siteEnvelope)
 
 			if metadata.ResourceData.HasChange("tags") {
